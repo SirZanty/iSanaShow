@@ -1,0 +1,169 @@
+/* Container for the slideshow overlay */
+#ig-slideshow-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  z-index: 9999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#ig-slideshow-overlay.visible {
+  opacity: 1;
+}
+
+#ig-slideshow-overlay.hidden {
+  display: none !important;
+}
+
+/* Media container */
+#ig-slideshow-media-container {
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#ig-slideshow-media-container img,
+#ig-slideshow-media-container video {
+  max-width: 100vw;
+  max-height: 100vh;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Navigation controls */
+.ig-slideshow-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 1rem;
+  cursor: pointer;
+  z-index: 2;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.ig-slideshow-nav:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+#ig-slideshow-overlay:hover .ig-slideshow-nav {
+  opacity: 1;
+}
+
+#ig-slideshow-prev {
+  left: 30px;
+}
+
+#ig-slideshow-next {
+  right: 30px;
+}
+
+/* Close button */
+#ig-slideshow-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 2;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: all 0.3s ease;
+  line-height: 1;
+}
+
+#ig-slideshow-close:hover {
+  background: rgba(255, 0, 0, 0.7);
+  transform: scale(1.1);
+}
+
+#ig-slideshow-overlay:hover #ig-slideshow-close {
+  opacity: 1;
+}
+
+/* Play/Pause indicator text */
+#ig-slideshow-status {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.2rem;
+    font-family: sans-serif;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Progress bar */
+#ig-slideshow-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  width: 0%;
+  transition: width 0.05s linear;
+  z-index: 2;
+}
+
+/* Floating button to start slideshow */
+#ig-slideshow-start-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 999998;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#ig-slideshow-start-btn:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Slideshow Viewer",
+  "version": "1.0",
+  "description": "View Instagram photos and videos in a minimalist, fullscreen slideshow.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.instagram.com/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Activate Slideshow"
+  }
+}
